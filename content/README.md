@@ -65,3 +65,15 @@ npm run validate:content -- --json                               # machine-reada
 npm run validate:content -- --dir tests/fixtures/content/broken  # see every kind of error
 npm run bench:content                                            # 200-question timing check
 ```
+
+## CI and merge protection
+
+Every push and pull request runs the **CI** workflow (`.github/workflows/ci.yml`): type-check, lint,
+content validation, unit tests and a production build. If any question is invalid, the
+"Validate content" step fails and its log shows the validator's message.
+
+The workflow only *reports* failures. To make it **block** merges to `main`, turn this on once in
+GitHub (the repository is public, so this works on the free plan):
+
+**Settings → Branches → Add branch protection rule** for `main` → **Require status checks to pass
+before merging** → select **CI**.

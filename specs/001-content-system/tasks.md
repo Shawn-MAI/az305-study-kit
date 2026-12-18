@@ -173,10 +173,10 @@ validator's message in the log (quickstart.md §7)
 
 **Depends on**: US1 (`validate:content` exists). Works with fixtures alone if US2 is not done yet.
 
-- [ ] T038 [US3] Create `.github/workflows/ci.yml` (name `CI`), triggered on `push` and `pull_request`. On `ubuntu-latest` it runs these steps in order:
+- [X] T038 [US3] Create `.github/workflows/ci.yml` (name `CI`), triggered on `push` and `pull_request`. On `ubuntu-latest` it runs these steps in order:
   - `actions/setup-node` with `node-version-file: .nvmrc` and npm cache
   - `npm ci`, `npm run typecheck`, `npm run lint`, `npm run validate:content`, `npm test`, `npm run build`
-- [ ] T039 [US3] Add a "CI and merge protection" section to `content/README.md` explaining the check and the one-time GitHub branch protection setting for `main` (quickstart.md §7)
+- [X] T039 [US3] Add a "CI and merge protection" section to `content/README.md` explaining the check and the one-time GitHub branch protection setting for `main` (quickstart.md §7)
 - [ ] T040 [US3] **Ask the user first (it pushes to GitHub):** push the branch, open a draft pull request (in the GitHub web page: the `gh` CLI is not installed) and confirm `CI` passes. Then push a commit that breaks one question, confirm the check fails with the validator's message, and revert that commit
 
 **Checkpoint**: CI guards `main`
