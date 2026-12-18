@@ -1,0 +1,314 @@
+{
+  "source": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-305",
+  "outlineDate": "2026-04-17",
+  "domains": [
+    {
+      "id": "identity",
+      "title": "Design identity, governance, and monitoring solutions",
+      "weight": {
+        "min": 25,
+        "max": 30
+      },
+      "groups": [
+        {
+          "id": "identity-monitoring",
+          "title": "Design solutions for logging and monitoring",
+          "skills": [
+            {
+              "id": "identity-monitoring-logging",
+              "title": "Recommend a logging solution"
+            },
+            {
+              "id": "identity-monitoring-log-routing",
+              "title": "Recommend a solution for routing logs"
+            },
+            {
+              "id": "identity-monitoring-monitoring",
+              "title": "Recommend a monitoring solution"
+            }
+          ]
+        },
+        {
+          "id": "identity-auth",
+          "title": "Design authentication and authorization solutions",
+          "skills": [
+            {
+              "id": "identity-auth-authentication",
+              "title": "Recommend an authentication solution"
+            },
+            {
+              "id": "identity-auth-identity-management",
+              "title": "Recommend an identity management solution"
+            },
+            {
+              "id": "identity-auth-azure-access",
+              "title": "Recommend a solution for authorizing access to Azure resources"
+            },
+            {
+              "id": "identity-auth-onprem-access",
+              "title": "Recommend a solution for authorizing access to on-premises resources"
+            },
+            {
+              "id": "identity-auth-secrets",
+              "title": "Recommend a solution to manage secrets, certificates, and keys"
+            }
+          ]
+        },
+        {
+          "id": "identity-governance",
+          "title": "Design governance",
+          "skills": [
+            {
+              "id": "identity-governance-structure",
+              "title": "Recommend a structure for management groups, subscriptions, and resource groups, and a strategy for resource tagging"
+            },
+            {
+              "id": "identity-governance-compliance",
+              "title": "Recommend a solution for managing compliance"
+            },
+            {
+              "id": "identity-governance-identity",
+              "title": "Recommend a solution for identity governance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Design data storage solutions",
+      "weight": {
+        "min": 20,
+        "max": 25
+      },
+      "groups": [
+        {
+          "id": "data-relational",
+          "title": "Design data storage solutions for relational data",
+          "skills": [
+            {
+              "id": "data-relational-storage",
+              "title": "Recommend a solution for storing relational data"
+            },
+            {
+              "id": "data-relational-tiers",
+              "title": "Recommend a database service tier and compute tier"
+            },
+            {
+              "id": "data-relational-scalability",
+              "title": "Recommend a solution for database scalability"
+            },
+            {
+              "id": "data-relational-protection",
+              "title": "Recommend a solution for data protection"
+            }
+          ]
+        },
+        {
+          "id": "data-nonrelational",
+          "title": "Design data storage solutions for semi-structured and unstructured data",
+          "skills": [
+            {
+              "id": "data-nonrelational-semi-structured",
+              "title": "Recommend a solution for storing semi-structured data"
+            },
+            {
+              "id": "data-nonrelational-unstructured",
+              "title": "Recommend a solution for storing unstructured data"
+            },
+            {
+              "id": "data-nonrelational-balance",
+              "title": "Recommend a data storage solution to balance features, performance, and costs"
+            },
+            {
+              "id": "data-nonrelational-protection",
+              "title": "Recommend a data solution for protection and durability"
+            }
+          ]
+        },
+        {
+          "id": "data-integration",
+          "title": "Design data integration",
+          "skills": [
+            {
+              "id": "data-integration-integration",
+              "title": "Recommend a solution for data integration"
+            },
+            {
+              "id": "data-integration-analysis",
+              "title": "Recommend a solution for data analysis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bcdr",
+      "title": "Design business continuity solutions",
+      "weight": {
+        "min": 15,
+        "max": 20
+      },
+      "groups": [
+        {
+          "id": "bcdr-recovery",
+          "title": "Design solutions for backup and disaster recovery",
+          "skills": [
+            {
+              "id": "bcdr-recovery-objectives",
+              "title": "Recommend a recovery solution for Azure and hybrid workloads that meets recovery objectives"
+            },
+            {
+              "id": "bcdr-recovery-compute",
+              "title": "Recommend a backup and recovery solution for compute"
+            },
+            {
+              "id": "bcdr-recovery-databases",
+              "title": "Recommend a backup and recovery solution for databases"
+            },
+            {
+              "id": "bcdr-recovery-unstructured",
+              "title": "Recommend a backup and recovery solution for unstructured data"
+            }
+          ]
+        },
+        {
+          "id": "bcdr-ha",
+          "title": "Design for high availability",
+          "skills": [
+            {
+              "id": "bcdr-ha-compute",
+              "title": "Recommend a high availability solution for compute"
+            },
+            {
+              "id": "bcdr-ha-relational",
+              "title": "Recommend a high availability solution for relational data"
+            },
+            {
+              "id": "bcdr-ha-nonrelational",
+              "title": "Recommend a high availability solution for semi-structured and unstructured data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infra",
+      "title": "Design infrastructure solutions",
+      "weight": {
+        "min": 30,
+        "max": 35
+      },
+      "groups": [
+        {
+          "id": "infra-compute",
+          "title": "Design compute solutions",
+          "skills": [
+            {
+              "id": "infra-compute-components",
+              "title": "Specify components of a compute solution based on workload requirements"
+            },
+            {
+              "id": "infra-compute-vm",
+              "title": "Recommend a virtual machine-based solution"
+            },
+            {
+              "id": "infra-compute-containers",
+              "title": "Recommend a container-based solution"
+            },
+            {
+              "id": "infra-compute-serverless",
+              "title": "Recommend a serverless-based solution"
+            },
+            {
+              "id": "infra-compute-batch",
+              "title": "Recommend a compute solution for batch processing"
+            }
+          ]
+        },
+        {
+          "id": "infra-app",
+          "title": "Design an application architecture",
+          "skills": [
+            {
+              "id": "infra-app-messaging",
+              "title": "Recommend a messaging architecture"
+            },
+            {
+              "id": "infra-app-event-driven",
+              "title": "Recommend an event-driven architecture"
+            },
+            {
+              "id": "infra-app-api-integration",
+              "title": "Recommend a solution for API integration"
+            },
+            {
+              "id": "infra-app-caching",
+              "title": "Recommend a caching solution for applications"
+            },
+            {
+              "id": "infra-app-configuration",
+              "title": "Recommend an application configuration management solution"
+            },
+            {
+              "id": "infra-app-deployment",
+              "title": "Recommend an automated deployment solution for applications"
+            }
+          ]
+        },
+        {
+          "id": "infra-migration",
+          "title": "Design migrations",
+          "skills": [
+            {
+              "id": "infra-migration-caf",
+              "title": "Evaluate a migration solution that leverages the Microsoft Cloud Adoption Framework for Azure"
+            },
+            {
+              "id": "infra-migration-assessment",
+              "title": "Evaluate on-premises servers, data, and applications for migration"
+            },
+            {
+              "id": "infra-migration-iaas-paas",
+              "title": "Recommend a solution for migrating workloads to infrastructure as a service (IaaS) and platform as a service (PaaS)"
+            },
+            {
+              "id": "infra-migration-databases",
+              "title": "Recommend a solution for migrating databases"
+            },
+            {
+              "id": "infra-migration-unstructured",
+              "title": "Recommend a solution for migrating unstructured data"
+            }
+          ]
+        },
+        {
+          "id": "infra-network",
+          "title": "Design network solutions",
+          "skills": [
+            {
+              "id": "infra-network-internet",
+              "title": "Recommend a connectivity solution that connects Azure resources to the internet"
+            },
+            {
+              "id": "infra-network-onprem",
+              "title": "Recommend a connectivity solution that connects Azure resources to on-premises networks"
+            },
+            {
+              "id": "infra-network-performance",
+              "title": "Recommend a solution to optimize network performance"
+            },
+            {
+              "id": "infra-network-security",
+              "title": "Recommend a solution to optimize network security"
+            },
+            {
+              "id": "infra-network-load-balancing",
+              "title": "Recommend a load-balancing and routing solution"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

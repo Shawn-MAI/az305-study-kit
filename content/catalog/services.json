@@ -1,0 +1,179 @@
+{
+  "services": [
+    {
+      "id": "app-service",
+      "name": "Azure App Service",
+      "category": "compute"
+    },
+    {
+      "id": "azure-functions",
+      "name": "Azure Functions",
+      "category": "compute"
+    },
+    {
+      "id": "aks",
+      "name": "Azure Kubernetes Service (AKS)",
+      "category": "compute"
+    },
+    {
+      "id": "container-apps",
+      "name": "Azure Container Apps",
+      "category": "compute"
+    },
+    {
+      "id": "virtual-machines",
+      "name": "Azure Virtual Machines",
+      "category": "compute"
+    },
+    {
+      "id": "azure-batch",
+      "name": "Azure Batch",
+      "category": "compute"
+    },
+    {
+      "id": "azure-sql",
+      "name": "Azure SQL Database",
+      "category": "data"
+    },
+    {
+      "id": "sql-managed-instance",
+      "name": "Azure SQL Managed Instance",
+      "category": "data"
+    },
+    {
+      "id": "cosmos-db",
+      "name": "Azure Cosmos DB",
+      "category": "data"
+    },
+    {
+      "id": "storage-account",
+      "name": "Azure Storage",
+      "category": "data"
+    },
+    {
+      "id": "front-door",
+      "name": "Azure Front Door",
+      "category": "network"
+    },
+    {
+      "id": "application-gateway",
+      "name": "Azure Application Gateway",
+      "category": "network"
+    },
+    {
+      "id": "traffic-manager",
+      "name": "Azure Traffic Manager",
+      "category": "network"
+    },
+    {
+      "id": "load-balancer",
+      "name": "Azure Load Balancer",
+      "category": "network"
+    },
+    {
+      "id": "virtual-network",
+      "name": "Azure Virtual Network",
+      "category": "network"
+    },
+    {
+      "id": "private-endpoint",
+      "name": "Azure Private Endpoint",
+      "category": "network"
+    },
+    {
+      "id": "azure-firewall",
+      "name": "Azure Firewall",
+      "category": "network"
+    },
+    {
+      "id": "bastion",
+      "name": "Azure Bastion",
+      "category": "network"
+    },
+    {
+      "id": "vpn-gateway",
+      "name": "Azure VPN Gateway",
+      "category": "network"
+    },
+    {
+      "id": "expressroute",
+      "name": "Azure ExpressRoute",
+      "category": "network"
+    },
+    {
+      "id": "entra-id",
+      "name": "Microsoft Entra ID",
+      "category": "identity"
+    },
+    {
+      "id": "managed-identity",
+      "name": "Managed identities for Azure resources",
+      "category": "identity"
+    },
+    {
+      "id": "entra-application-proxy",
+      "name": "Microsoft Entra application proxy",
+      "category": "identity"
+    },
+    {
+      "id": "key-vault",
+      "name": "Azure Key Vault",
+      "category": "identity"
+    },
+    {
+      "id": "azure-monitor",
+      "name": "Azure Monitor",
+      "category": "monitoring"
+    },
+    {
+      "id": "log-analytics",
+      "name": "Azure Monitor Log Analytics",
+      "category": "monitoring"
+    },
+    {
+      "id": "event-grid",
+      "name": "Azure Event Grid",
+      "category": "integration"
+    },
+    {
+      "id": "service-bus",
+      "name": "Azure Service Bus",
+      "category": "integration"
+    },
+    {
+      "id": "event-hubs",
+      "name": "Azure Event Hubs",
+      "category": "integration"
+    },
+    {
+      "id": "data-factory",
+      "name": "Azure Data Factory",
+      "category": "integration"
+    },
+    {
+      "id": "api-management",
+      "name": "Azure API Management",
+      "category": "integration"
+    },
+    {
+      "id": "site-recovery",
+      "name": "Azure Site Recovery",
+      "category": "management"
+    },
+    {
+      "id": "azure-backup",
+      "name": "Azure Backup",
+      "category": "management"
+    },
+    {
+      "id": "azure-policy",
+      "name": "Azure Policy",
+      "category": "management"
+    },
+    {
+      "id": "management-groups",
+      "name": "Azure management groups",
+      "category": "management"
+    }
+  ]
+}

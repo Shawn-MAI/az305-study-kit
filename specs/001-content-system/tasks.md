@@ -45,7 +45,7 @@ plan.md lists the test files. Within each story, write the tests first and confi
 
 **⚠️ CRITICAL**: no user story work can start until this phase is complete
 
-- [ ] T009 [P] Create `src/content/schema.ts` with Zod 4 `z.strictObject` schemas and inferred types (research.md R5), field-level rules only (cross-field rules are in T021):
+- [X] T009 [P] Create `src/content/schema.ts` with Zod 4 `z.strictObject` schemas and inferred types (research.md R5), field-level rules only (cross-field rules are in T021):
   - `data-model.md` Domain.id, Domain.title, Domain.weight, Domain.groups
   - `data-model.md` SkillGroup.id, SkillGroup.title, SkillGroup.skills
   - `data-model.md` Skill.id, Skill.title
@@ -54,15 +54,15 @@ plan.md lists the test files. Within each story, write the tests first and confi
   - `data-model.md` Evidence.url, Evidence.quote
   - `data-model.md` Question.id (pattern only), Question.domain, Question.skill (string format only), Question.type (accept `single` and `multi`; recognise the 4 reserved values so T021 can raise `UNSUPPORTED_TYPE`), Question.scenario, Question.question, Question.options (count and unique ids), Question.answer (array of strings), Question.explanation, Question.distractorNotes (record of non-empty trimmed strings), Question.services (non-empty, unique), Question.refs (non-empty, unique, Learn URLs per research.md R8), Question.difficulty, Question.verified, Question.verifiedAt (`YYYY-MM-DD` format), Question.evidence
   - the skills catalog file shape (`source`, `outlineDate`, `domains`) and the services catalog file shape (`services`) from `contracts/content-files.md`
-- [ ] T010 [P] Create `src/content/issues.ts` with the issue codes table, the `ValidationIssue`, `ValidationReport` and `Summary` types (`data-model.md` ValidationIssue.code, ValidationIssue.file, ValidationIssue.field, ValidationIssue.message, ValidationIssue.related), and a small `issue()` helper
-- [ ] T011 [P] Create `src/content/normalize.ts`: `duplicateKey(scenario, question)` per research.md R6, and `isLearnUrl(url)` / `normalizeLearnUrl(url)` per research.md R8 (drop fragment, locale segment such as `/en-us/`, trailing slash)
-- [ ] T012 [P] Write `tests/content/normalize.test.ts`: case, punctuation and whitespace variants give equal keys; Learn URL with and without locale, fragment or trailing slash normalise equally; `http:`, other hosts and `learn.microsoft.com.evil.com` are rejected
-- [ ] T013 [P] Write `tests/content/schema.test.ts`: one passing question; each field rule from T009 fails with its field path; an unknown field (e.g. `explaination`) fails
-- [ ] T014 Write `tests/content/catalogs.test.ts`: duplicate skill id, duplicate group id, skill id not starting with its domain, missing domain, duplicate service id and unknown category each produce a `CATALOG` issue; the real `content/catalog/*.json` pass with 4 domains, 12 groups and 49 skills
-- [ ] T015 Create `src/content/catalogs.ts` with `validateCatalogs(skillsText, servicesText)` per `contracts/cli.md` "Module interface": parse JSON, apply the T009 catalog schemas, check id uniqueness and Skill.id domain prefix (`data-model.md` Skill.id, SkillGroup.id, Service.id), return `{ issues, catalogs }` with lookup maps (skill id → domain, service ids)
-- [ ] T016 [P] Create `content/catalog/skills.json` with all 4 domains, 12 groups and 49 skills, titles copied word for word from the study guide (research.md R1; source URL and `outlineDate: "2026-04-17"`); ids follow `data-model.md` SkillGroup.id and Skill.id (e.g. `infra-compute`, `infra-compute-containers`)
-- [ ] T017 [P] Create `content/catalog/services.json` with the ~30 services in `docs/plan.md` §4.4 plus those the seed matrix needs (`azure-batch`, `sql-managed-instance`, `entra-application-proxy`), each with `data-model.md` Service.id, Service.name, Service.category
-- [ ] T018 Run `npx vitest run tests/content` and fix until T012–T014 pass
+- [X] T010 [P] Create `src/content/issues.ts` with the issue codes table, the `ValidationIssue`, `ValidationReport` and `Summary` types (`data-model.md` ValidationIssue.code, ValidationIssue.file, ValidationIssue.field, ValidationIssue.message, ValidationIssue.related), and a small `issue()` helper
+- [X] T011 [P] Create `src/content/normalize.ts`: `duplicateKey(scenario, question)` per research.md R6, and `isLearnUrl(url)` / `normalizeLearnUrl(url)` per research.md R8 (drop fragment, locale segment such as `/en-us/`, trailing slash)
+- [X] T012 [P] Write `tests/content/normalize.test.ts`: case, punctuation and whitespace variants give equal keys; Learn URL with and without locale, fragment or trailing slash normalise equally; `http:`, other hosts and `learn.microsoft.com.evil.com` are rejected
+- [X] T013 [P] Write `tests/content/schema.test.ts`: one passing question; each field rule from T009 fails with its field path; an unknown field (e.g. `explaination`) fails
+- [X] T014 Write `tests/content/catalogs.test.ts`: duplicate skill id, duplicate group id, skill id not starting with its domain, missing domain, duplicate service id and unknown category each produce a `CATALOG` issue; the real `content/catalog/*.json` pass with 4 domains, 12 groups and 49 skills
+- [X] T015 Create `src/content/catalogs.ts` with `validateCatalogs(skillsText, servicesText)` per `contracts/cli.md` "Module interface": parse JSON, apply the T009 catalog schemas, check id uniqueness and Skill.id domain prefix (`data-model.md` Skill.id, SkillGroup.id, Service.id), return `{ issues, catalogs }` with lookup maps (skill id → domain, service ids)
+- [X] T016 [P] Create `content/catalog/skills.json` with all 4 domains, 12 groups and 49 skills, titles copied word for word from the study guide (research.md R1; source URL and `outlineDate: "2026-04-17"`); ids follow `data-model.md` SkillGroup.id and Skill.id (e.g. `infra-compute`, `infra-compute-containers`)
+- [X] T017 [P] Create `content/catalog/services.json` with the ~30 services in `docs/plan.md` §4.4 plus those the seed matrix needs (`azure-batch`, `sql-managed-instance`, `entra-application-proxy`), each with `data-model.md` Service.id, Service.name, Service.category
+- [X] T018 Run `npx vitest run tests/content` and fix until T012–T014 pass
 
 **Checkpoint**: schemas, catalogs and helpers are in place and tested
 
