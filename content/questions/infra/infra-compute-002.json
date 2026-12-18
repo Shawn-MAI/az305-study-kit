@@ -1,0 +1,55 @@
+{
+  "id": "infra-compute-002",
+  "domain": "infra",
+  "skill": "infra-compute-serverless",
+  "type": "single",
+  "scenario": "Fabrikam is building event-driven Azure Functions that read from a database reachable only through a private IP address in a virtual network. Traffic is bursty: there are long periods with no events at all. Fabrikam wants the app to scale in to zero instances when there is no work, and to pay as little as possible.",
+  "question": "Which hosting option should you recommend for the function app?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Consumption plan"
+    },
+    {
+      "id": "b",
+      "text": "Flex Consumption plan"
+    },
+    {
+      "id": "c",
+      "text": "Premium plan"
+    },
+    {
+      "id": "d",
+      "text": "Dedicated (App Service) plan"
+    }
+  ],
+  "answer": [
+    "b"
+  ],
+  "explanation": "The Flex Consumption plan supports virtual network integration, so the functions can reach private resources, and it scales dynamically based on events, including down to zero instances, with pay-per-use billing.",
+  "distractorNotes": {
+    "a": "The Consumption plan does not support virtual network integration, so the functions cannot reach the database over its private IP address.",
+    "c": "The Premium plan supports virtual network integration, but it always keeps at least one instance running and billed, so it cannot scale to zero.",
+    "d": "A Dedicated plan supports virtual network integration, but you pay for the plan's instances whether or not any functions run."
+  },
+  "services": [
+    "azure-functions",
+    "virtual-network"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/azure-functions/functions-scale",
+    "https://learn.microsoft.com/azure/azure-functions/flex-consumption-plan"
+  ],
+  "difficulty": 3,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/azure/azure-functions/flex-consumption-plan",
+      "quote": "Virtual network integration enables your serverless app to run in a virtual network."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/azure-functions/functions-scale",
+      "quote": "At least one instance per plan must always be kept warm."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "bcdr-backup-001",
+  "domain": "bcdr",
+  "skill": "bcdr-recovery-unstructured",
+  "type": "multi",
+  "scenario": "A company stores important files in Azure Blob Storage. Users must be able to recover blobs that were deleted or overwritten by mistake within the last 30 days. In addition, regulations require that invoice blobs cannot be modified or deleted by anyone, including administrators, for five years.",
+  "question": "Which three features should you recommend? Each correct answer presents part of the solution.",
+  "options": [
+    {
+      "id": "a",
+      "text": "Soft delete for blobs"
+    },
+    {
+      "id": "b",
+      "text": "Blob versioning"
+    },
+    {
+      "id": "c",
+      "text": "A locked immutability policy with time-based retention"
+    },
+    {
+      "id": "d",
+      "text": "Premium block blob storage"
+    },
+    {
+      "id": "e",
+      "text": "Geo-redundant storage (GRS)"
+    }
+  ],
+  "answer": [
+    "a",
+    "b",
+    "c"
+  ],
+  "explanation": "Soft delete keeps deleted blobs for a set period so they can be restored, and versioning keeps previous versions of a blob when it is overwritten. A locked immutability policy with time-based retention stores blobs in a WORM (write once, read many) state, so no one, not even an administrator, can modify or delete them during the retention period.",
+  "distractorNotes": {
+    "d": "Premium block blob storage is a performance option; it adds no protection against deletion or modification.",
+    "e": "Redundancy such as GRS protects against hardware failure, not against data-modifying operations: a deletion or overwrite is applied to every copy."
+  },
+  "services": [
+    "storage-account"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/storage/blobs/data-protection-overview",
+    "https://learn.microsoft.com/azure/storage/blobs/immutable-storage-overview",
+    "https://learn.microsoft.com/azure/storage/common/storage-redundancy"
+  ],
+  "difficulty": 3,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/azure/storage/blobs/data-protection-overview",
+      "quote": "A deleted blob or blob version can be restored within the retention period."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/storage/blobs/data-protection-overview",
+      "quote": "Every blob write operation creates a new version. When you delete a blob, the current version of the blob becomes a previous version."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/storage/blobs/immutable-storage-overview",
+      "quote": "Immutable storage for blobs ensures that data can't be modified or deleted by any user, not even by users with account administrative privileges."
+    }
+  ]
+}

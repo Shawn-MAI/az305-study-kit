@@ -1,0 +1,54 @@
+{
+  "id": "bcdr-ha-001",
+  "domain": "bcdr",
+  "skill": "bcdr-ha-relational",
+  "type": "single",
+  "scenario": "An application uses five databases in Azure SQL Database in one region. If the region fails, all five databases must fail over to a second region together, and the application must keep using the same connection strings after failover.",
+  "question": "What should you recommend?",
+  "options": [
+    {
+      "id": "a",
+      "text": "A failover group"
+    },
+    {
+      "id": "b",
+      "text": "Active geo-replication for each database"
+    },
+    {
+      "id": "c",
+      "text": "A zone-redundant configuration for each database"
+    },
+    {
+      "id": "d",
+      "text": "Geo-restore from geo-redundant backups"
+    }
+  ],
+  "answer": [
+    "a"
+  ],
+  "explanation": "A failover group manages the geo-replication and failover of a group of databases to another region, and provides read-write and read-only listener endpoints that stay the same after failover, so connection strings do not change.",
+  "distractorNotes": {
+    "b": "Active geo-replication is configured per database and has no shared listener endpoint, so the application would need new connection strings after failover.",
+    "c": "Zone redundancy protects against the loss of a datacenter within a region, not the loss of the whole region.",
+    "d": "Geo-restore creates new databases from backups with a long recovery time and possible data loss, and the connection strings change."
+  },
+  "services": [
+    "azure-sql"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/azure-sql/database/failover-group-sql-db",
+    "https://learn.microsoft.com/azure/azure-sql/database/active-geo-replication-overview"
+  ],
+  "difficulty": 3,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/azure/azure-sql/database/failover-group-sql-db",
+      "quote": "Failover groups provide read-write and read-only listener endpoints that remain unchanged during geo-failovers."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/azure-sql/database/active-geo-replication-overview",
+      "quote": "After either failover or forced failover, the connection endpoint for the new primary changes because the new primary is now located on a different logical server."
+    }
+  ]
+}

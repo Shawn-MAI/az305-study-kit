@@ -138,7 +138,7 @@ recorded evidence and approved by the user (FR-023–FR-026a)
 
 ### Tests for User Story 2 ⚠️ write first, confirm they fail
 
-- [ ] T029 [US2] Write `tests/content/seed.test.ts`. It holds the 20 seed ids from plan.md "Seed Content Matrix" as a constant, loads the real `content/` through `validateBank`, and asserts:
+- [X] T029 [US2] Write `tests/content/seed.test.ts`. It holds the 20 seed ids from plan.md "Seed Content Matrix" as a constant, loads the real `content/` through `validateBank`, and asserts:
   - the report is `ok`
   - all 20 seed ids exist in the bank
   - among the seed set: split infra 8, identity 5, data 4, bcdr 3 (FR-023); at least 3 `multi` and each difficulty at least 3 times (FR-025); all 20 have at least 1 evidence entry (SC-003)
@@ -146,17 +146,17 @@ recorded evidence and approved by the user (FR-023–FR-026a)
 
 ### Implementation for User Story 2
 
-- [ ] T030 [P] [US2] Write the 8 infra seed questions (matrix rows 1–8 in plan.md "Seed Content Matrix") as `content/questions/infra/<id>.json` with `verified: false`, following `contracts/content-files.md` and FR-024 (a named organisation, at least one explicit requirement or constraint, "which … should you recommend?")
-- [ ] T031 [P] [US2] Write the 5 identity seed questions (matrix rows 9–13) as `content/questions/identity/<id>.json` with `verified: false`
-- [ ] T032 [P] [US2] Write the 4 data seed questions (matrix rows 14–17) as `content/questions/data/<id>.json` with `verified: false`
-- [ ] T033 [P] [US2] Write the 3 bcdr seed questions (matrix rows 18–20) as `content/questions/bcdr/<id>.json` with `verified: false`
-- [ ] T034 [US2] Verification pass (research.md R9, FR-026), for each of the 20 questions:
+- [X] T030 [P] [US2] Write the 8 infra seed questions (matrix rows 1–8 in plan.md "Seed Content Matrix") as `content/questions/infra/<id>.json` with `verified: false`, following `contracts/content-files.md` and FR-024 (a named organisation, at least one explicit requirement or constraint, "which … should you recommend?")
+- [X] T031 [P] [US2] Write the 5 identity seed questions (matrix rows 9–13) as `content/questions/identity/<id>.json` with `verified: false`
+- [X] T032 [P] [US2] Write the 4 data seed questions (matrix rows 14–17) as `content/questions/data/<id>.json` with `verified: false`
+- [X] T033 [P] [US2] Write the 3 bcdr seed questions (matrix rows 18–20) as `content/questions/bcdr/<id>.json` with `verified: false`
+- [X] T034 [US2] Verification pass (research.md R9, FR-026), for each of the 20 questions:
   - fetch every Learn page in `refs` and check the correct answer and each distractor note against it
   - correct or replace anything the page does not support
   - record `evidence` entries (`data-model.md` Evidence.url, Evidence.quote): quotes copied exactly, 20–400 characters
   - keep `verified: false`
   - run `npm run validate:content` after each domain
-- [ ] T035 [US2] Create `specs/001-content-system/seed-review.md`: one row per question with id, skill, the correct answer, the evidence quote(s) with links, anything changed during T034, and an empty "Approved (y/n)" column
+- [X] T035 [US2] Create `specs/001-content-system/seed-review.md`: one row per question with id, skill, the correct answer, the evidence quote(s) with links, anything changed during T034, and an empty "Approved (y/n)" column
 - [ ] T036 [US2] **STOP: user review gate (FR-026a).** Ask the user to fill in `seed-review.md`. Then, only for approved rows, set `verified: true` and `verifiedAt` to the approval date (`data-model.md` Question.verified, Question.verifiedAt); fix or replace rejected questions and offer them for review again
 - [ ] T037 [US2] Run `npm test` and `npm run validate:content` and confirm `tests/content/seed.test.ts` (T029) passes and at least 18 of 20 are verified (SC-003)
 

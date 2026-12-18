@@ -1,0 +1,56 @@
+{
+  "id": "identity-auth-002",
+  "domain": "identity",
+  "skill": "identity-auth-onprem-access",
+  "type": "single",
+  "scenario": "Contoso has an internal web application hosted on-premises that uses Integrated Windows Authentication. Remote employees must be able to use it from the internet, signing in with their Microsoft Entra ID accounts and Conditional Access policies. Contoso does not want to deploy a VPN or open inbound ports in its firewall.",
+  "question": "What should you recommend?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Microsoft Entra application proxy"
+    },
+    {
+      "id": "b",
+      "text": "A site-to-site VPN between Azure and the datacenter"
+    },
+    {
+      "id": "c",
+      "text": "Azure Bastion"
+    },
+    {
+      "id": "d",
+      "text": "Azure Application Gateway with a public IP address in front of the app"
+    }
+  ],
+  "answer": [
+    "a"
+  ],
+  "explanation": "Microsoft Entra application proxy publishes on-premises web applications to remote users through Microsoft Entra ID. A connector inside the network makes outbound connections only, so no inbound firewall ports or VPN are needed, and Conditional Access applies at sign-in.",
+  "distractorNotes": {
+    "b": "A site-to-site VPN connects networks, not individual remote users, and Contoso does not want a VPN.",
+    "c": "Azure Bastion provides RDP and SSH access to virtual machines in Azure, not access to on-premises web applications.",
+    "d": "Application Gateway would have to reach the on-premises app through a network connection and does not by itself add Microsoft Entra sign-in for Integrated Windows Authentication apps."
+  },
+  "services": [
+    "entra-application-proxy",
+    "entra-id",
+    "vpn-gateway",
+    "bastion"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/entra/identity/app-proxy/overview-what-is-app-proxy"
+  ],
+  "difficulty": 2,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/entra/identity/app-proxy/overview-what-is-app-proxy",
+      "quote": "Microsoft Entra application proxy provides secure remote access to on-premises web applications for remote users."
+    },
+    {
+      "url": "https://learn.microsoft.com/entra/identity/app-proxy/overview-what-is-app-proxy",
+      "quote": "The connector uses only outbound connections, so you don't have to open inbound ports in internet-facing networks."
+    }
+  ]
+}

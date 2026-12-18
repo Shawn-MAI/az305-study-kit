@@ -1,0 +1,61 @@
+{
+  "id": "infra-network-001",
+  "domain": "infra",
+  "skill": "infra-network-load-balancing",
+  "type": "single",
+  "scenario": "Northwind Traders runs its public web application in three Azure regions. Users are worldwide. Northwind needs one global entry point that sends each user to the nearest healthy region, routes requests for /api/* to separate API back ends, terminates TLS at the edge, and protects the application with a web application firewall (WAF).",
+  "question": "Which service should you recommend?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Azure Front Door (Standard or Premium tier)"
+    },
+    {
+      "id": "b",
+      "text": "Azure Traffic Manager"
+    },
+    {
+      "id": "c",
+      "text": "Azure Application Gateway with WAF"
+    },
+    {
+      "id": "d",
+      "text": "Azure Load Balancer (cross-region)"
+    }
+  ],
+  "answer": [
+    "a"
+  ],
+  "explanation": "Azure Front Door is a global layer 7 load balancer for HTTP(S) traffic. It routes users to the closest healthy back end, supports path-based routing and TLS termination at the edge, and integrates a web application firewall.",
+  "distractorNotes": {
+    "b": "Traffic Manager is a DNS-based global load balancer. It only returns a DNS answer, so it cannot route by URL path, terminate TLS or apply a WAF.",
+    "c": "Application Gateway offers path-based routing and WAF, but it is a regional service; it cannot be the single global entry point across three regions.",
+    "d": "Load Balancer, including its cross-region tier, works at layer 4 (TCP/UDP), so it cannot route by URL path, terminate TLS or provide a WAF."
+  },
+  "services": [
+    "front-door",
+    "traffic-manager",
+    "application-gateway",
+    "load-balancer"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/frontdoor/front-door-overview",
+    "https://learn.microsoft.com/azure/architecture/guide/technology-choices/load-balancing-overview"
+  ],
+  "difficulty": 2,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/azure/architecture/guide/technology-choices/load-balancing-overview",
+      "quote": "Azure Front Door is an application delivery network that provides global load balancing and site acceleration for web applications."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/architecture/guide/technology-choices/load-balancing-overview",
+      "quote": "It provides Layer-7 capabilities for your application such as Secure Sockets Layer (SSL) offload, path-based routing, fast failover, and caching to improve performance and high availability."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/frontdoor/front-door-overview",
+      "quote": "Terminate SSL offload at the edge and use integrated certificate management."
+    }
+  ]
+}

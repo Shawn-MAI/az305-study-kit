@@ -1,0 +1,60 @@
+{
+  "id": "identity-governance-001",
+  "domain": "identity",
+  "skill": "identity-governance-structure",
+  "type": "multi",
+  "scenario": "Wide World Importers has 40 Azure subscriptions across three business units and creates new subscriptions every month. All resources in every subscription, including future ones, must be deployed only to approved regions, with the least administrative effort.",
+  "question": "Which two actions should you recommend? Each correct answer presents part of the solution.",
+  "options": [
+    {
+      "id": "a",
+      "text": "Organize the subscriptions under management groups"
+    },
+    {
+      "id": "b",
+      "text": "Assign an Azure Policy definition that restricts allowed locations at the management group scope"
+    },
+    {
+      "id": "c",
+      "text": "Assign the allowed-locations policy to every resource group"
+    },
+    {
+      "id": "d",
+      "text": "Require a location tag on every resource"
+    },
+    {
+      "id": "e",
+      "text": "Create a custom Azure RBAC role"
+    }
+  ],
+  "answer": [
+    "a",
+    "b"
+  ],
+  "explanation": "Management groups organize subscriptions into a hierarchy, and policies assigned at a management group are inherited by every subscription beneath it, including subscriptions added later. An Azure Policy allowed-locations assignment at that scope enforces the approved regions.",
+  "distractorNotes": {
+    "c": "Assigning the policy to every resource group works but must be repeated for every new resource group and subscription, which is not the least effort.",
+    "d": "A tag only labels a resource; it does not stop a deployment to an unapproved region.",
+    "e": "RBAC controls who can perform actions, not which regions resources can be deployed to."
+  },
+  "services": [
+    "management-groups",
+    "azure-policy"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/governance/management-groups/overview",
+    "https://learn.microsoft.com/azure/governance/policy/overview"
+  ],
+  "difficulty": 2,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/azure/governance/management-groups/overview",
+      "quote": "For example, you can apply a policy to a management group that limits the regions available for virtual machine (VM) creation."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/governance/policy/overview",
+      "quote": "Restricts the available locations for new resources. Its effect is used to enforce your geo-compliance requirements."
+    }
+  ]
+}

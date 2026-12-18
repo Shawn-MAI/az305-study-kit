@@ -1,0 +1,61 @@
+{
+  "id": "infra-compute-001",
+  "domain": "infra",
+  "skill": "infra-compute-containers",
+  "type": "single",
+  "scenario": "Contoso runs 12 containerized HTTP microservices and several queue-driven background workers. The team of four developers has no Kubernetes experience and does not need direct access to the Kubernetes API. Traffic is close to zero at night, and the company wants to stop paying for compute when the services are idle.",
+  "question": "Which service should you recommend to host the containers?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Azure Kubernetes Service (AKS)"
+    },
+    {
+      "id": "b",
+      "text": "Azure Container Apps"
+    },
+    {
+      "id": "c",
+      "text": "Azure Container Instances"
+    },
+    {
+      "id": "d",
+      "text": "Web App for Containers in Azure App Service"
+    }
+  ],
+  "answer": [
+    "b"
+  ],
+  "explanation": "Azure Container Apps runs microservices and event-driven workers without cluster management, scales on HTTP traffic and queue length through KEDA-based rules, and can scale to zero replicas so idle services do not consume compute.",
+  "distractorNotes": {
+    "a": "AKS gives full Kubernetes API access, but the team would have to operate the cluster and its node pools, which it has no experience with.",
+    "c": "Container Instances doesn't provide scale, load balancing or certificates for you; scaling to five instances means creating five separate container instances.",
+    "d": "App Service bills each VM instance in the App Service plan, so the plan keeps costing money while the services are idle."
+  },
+  "services": [
+    "container-apps",
+    "aks",
+    "app-service"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/container-apps/compare-options",
+    "https://learn.microsoft.com/azure/container-apps/scale-app",
+    "https://learn.microsoft.com/azure/app-service/overview-hosting-plans"
+  ],
+  "difficulty": 2,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/azure/container-apps/compare-options",
+      "quote": "Azure Container Apps doesn't provide direct access to the underlying Kubernetes APIs."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/container-apps/scale-app",
+      "quote": "KEDA supports scaling against a variety of metrics like HTTP requests, queue messages, CPU and memory load, and event sources like Azure Service Bus, Azure Event Hubs, Apache Kafka, and Redis."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/container-apps/scale-app",
+      "quote": "You aren't billed usage charges if your container app scales to zero."
+    }
+  ]
+}

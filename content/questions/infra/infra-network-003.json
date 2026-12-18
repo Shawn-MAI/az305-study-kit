@@ -1,0 +1,62 @@
+{
+  "id": "infra-network-003",
+  "domain": "infra",
+  "skill": "infra-network-security",
+  "type": "single",
+  "scenario": "An App Service web app, integrated with a virtual network, stores files in an Azure Storage account. The security team requires that the storage account's public network access be disabled, that all traffic to it use a private IP address from the virtual network, and that on-premises servers connected through ExpressRoute can also reach it privately.",
+  "question": "What should you recommend for connecting to the storage account?",
+  "options": [
+    {
+      "id": "a",
+      "text": "A private endpoint for the storage account, with public network access denied in the storage firewall"
+    },
+    {
+      "id": "b",
+      "text": "A virtual network service endpoint for Microsoft.Storage"
+    },
+    {
+      "id": "c",
+      "text": "Storage firewall rules that allow the web app's outbound IP addresses"
+    },
+    {
+      "id": "d",
+      "text": "A NAT gateway on the integration subnet"
+    }
+  ],
+  "answer": [
+    "a"
+  ],
+  "explanation": "A private endpoint gives the storage account a private IP address from the virtual network, and traffic travels over a private link on the Microsoft backbone. Creating the endpoint doesn't block the public endpoint by itself, so you also deny public network access in the storage firewall. Because the address is in the virtual network, on-premises clients connected through ExpressRoute or VPN can reach it too.",
+  "distractorNotes": {
+    "b": "With a service endpoint, the storage account still resolves to its public IP addresses, and by default resources secured this way aren't reachable from on-premises networks.",
+    "c": "Firewall IP rules still use the storage account's public endpoint, so public network access cannot be disabled.",
+    "d": "A NAT gateway provides outbound internet connectivity with fixed public IP addresses; it does not give the storage account a private address."
+  },
+  "services": [
+    "private-endpoint",
+    "storage-account",
+    "app-service",
+    "virtual-network"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/private-link/private-endpoint-overview",
+    "https://learn.microsoft.com/azure/storage/common/storage-private-endpoints",
+    "https://learn.microsoft.com/azure/virtual-network/virtual-network-service-endpoints-overview"
+  ],
+  "difficulty": 2,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/azure/storage/common/storage-private-endpoints",
+      "quote": "Network traffic between the clients on the virtual network and the storage account traverses over the virtual network and a private link on the Microsoft backbone network, eliminating exposure from the public internet."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/storage/common/storage-private-endpoints",
+      "quote": "If you want to restrict access to your storage account through the private endpoint only, configure the storage firewall to deny or control access through the public endpoint."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/virtual-network/virtual-network-service-endpoints-overview",
+      "quote": "By default, Azure service resources secured to virtual networks aren't reachable from on-premises networks."
+    }
+  ]
+}

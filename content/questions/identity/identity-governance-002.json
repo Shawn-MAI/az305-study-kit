@@ -1,0 +1,54 @@
+{
+  "id": "identity-governance-002",
+  "domain": "identity",
+  "skill": "identity-governance-identity",
+  "type": "single",
+  "scenario": "Fabrikam has added hundreds of guest users from partner companies to Microsoft Entra groups that grant access to its apps. Every quarter, the owner of each group must confirm whether each guest still needs access, and access must be removed automatically for guests who are not approved.",
+  "question": "What should you recommend?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Microsoft Entra access reviews"
+    },
+    {
+      "id": "b",
+      "text": "Microsoft Entra Privileged Identity Management (PIM) role activation"
+    },
+    {
+      "id": "c",
+      "text": "Conditional Access policies"
+    },
+    {
+      "id": "d",
+      "text": "Microsoft Entra ID Protection"
+    }
+  ],
+  "answer": [
+    "a"
+  ],
+  "explanation": "Access reviews let organizations review group memberships and access to enterprise applications, including guest users, on a recurring schedule such as quarterly. Group owners can be the reviewers, and the auto-apply setting removes access for denied users when the review ends. Access reviews need Microsoft Entra ID Governance (or Microsoft Entra Suite) licences.",
+  "distractorNotes": {
+    "b": "PIM provides just-in-time activation of privileged roles; it is not designed for recurring reviews of guest access to the organization.",
+    "c": "Conditional Access decides how users sign in (for example, requiring MFA); it does not run periodic reviews of who should keep access.",
+    "d": "ID Protection detects risky sign-ins and users; it does not run access reviews."
+  },
+  "services": [
+    "entra-id"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/entra/id-governance/access-reviews-overview",
+    "https://learn.microsoft.com/entra/id-governance/create-access-review"
+  ],
+  "difficulty": 2,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/entra/id-governance/access-reviews-overview",
+      "quote": "You can set up recurring access reviews of users at set frequencies such as weekly, monthly, quarterly or annually"
+    },
+    {
+      "url": "https://learn.microsoft.com/entra/id-governance/create-access-review",
+      "quote": "Select this checkbox if you want access of denied users to be removed automatically after the review duration ends."
+    }
+  ]
+}

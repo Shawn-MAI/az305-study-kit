@@ -1,0 +1,56 @@
+{
+  "id": "identity-monitoring-001",
+  "domain": "identity",
+  "skill": "identity-monitoring-log-routing",
+  "type": "multi",
+  "scenario": "The audit logs of an Azure Key Vault must be searchable with Kusto Query Language (KQL) for 90 days for investigations, and kept for two years at the lowest possible cost for compliance.",
+  "question": "Which two destinations should you configure in the key vault's diagnostic setting? Each correct answer presents part of the solution.",
+  "options": [
+    {
+      "id": "a",
+      "text": "A Log Analytics workspace"
+    },
+    {
+      "id": "b",
+      "text": "An Azure Storage account"
+    },
+    {
+      "id": "c",
+      "text": "An Azure Event Hubs namespace"
+    },
+    {
+      "id": "d",
+      "text": "Azure Monitor Metrics"
+    }
+  ],
+  "answer": [
+    "a",
+    "b"
+  ],
+  "explanation": "A diagnostic setting can send resource logs to one destination of each type. A Log Analytics workspace makes the logs searchable with log queries (written in KQL), and a Standard storage account is a low-cost place to keep logs for long-term retention.",
+  "distractorNotes": {
+    "c": "Event Hubs streams logs to external systems such as a non-Microsoft SIEM; it does not keep them for queries or archiving.",
+    "d": "Azure Monitor Metrics is not a destination a diagnostic setting can send resource logs to; the destinations are a Log Analytics workspace, a storage account, an event hub and partner solutions."
+  },
+  "services": [
+    "azure-monitor",
+    "log-analytics",
+    "storage-account",
+    "key-vault"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/azure-monitor/platform/diagnostic-settings"
+  ],
+  "difficulty": 1,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/azure/azure-monitor/platform/diagnostic-settings",
+      "quote": "Storage might be less expensive than other options and can be kept indefinitely."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/azure-monitor/platform/diagnostic-settings",
+      "quote": "Stream data to external systems such as non-Microsoft security information and event management (SIEM) solutions"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "infra-migration-001",
+  "domain": "infra",
+  "skill": "infra-migration-databases",
+  "type": "single",
+  "scenario": "Adventure Works is moving an on-premises SQL Server 2016 instance to Azure. The databases use SQL Server Agent jobs, cross-database queries and CLR assemblies. The company wants a platform-as-a-service (PaaS) offering and as few code changes as possible.",
+  "question": "Which target should you recommend?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Azure SQL Managed Instance"
+    },
+    {
+      "id": "b",
+      "text": "Azure SQL Database (single database)"
+    },
+    {
+      "id": "c",
+      "text": "SQL Server on Azure Virtual Machines"
+    },
+    {
+      "id": "d",
+      "text": "Azure Database for PostgreSQL"
+    }
+  ],
+  "answer": [
+    "a"
+  ],
+  "explanation": "Azure SQL Managed Instance is a PaaS service with near-100% compatibility with the SQL Server database engine, including SQL Server Agent, cross-database queries and CLR, so existing databases can be moved with minimal changes.",
+  "distractorNotes": {
+    "b": "Azure SQL Database doesn't support cross-database queries using three- or four-part names or CLR integration, so the application and database would need changes.",
+    "c": "SQL Server on a VM supports every feature, but it is infrastructure as a service (IaaS), not the PaaS offering the company wants.",
+    "d": "PostgreSQL is a different database engine, so moving to it would require rewriting the database code."
+  },
+  "services": [
+    "sql-managed-instance",
+    "azure-sql",
+    "virtual-machines"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview",
+    "https://learn.microsoft.com/azure/azure-sql/database/transact-sql-tsql-differences-sql-server"
+  ],
+  "difficulty": 2,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview",
+      "quote": "SQL Managed Instance enables existing SQL Server customers to lift and shift their on-premises applications to the cloud with minimal application and database changes."
+    }
+  ]
+}

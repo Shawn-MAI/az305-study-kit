@@ -1,0 +1,56 @@
+{
+  "id": "data-semi-001",
+  "domain": "data",
+  "skill": "data-nonrelational-semi-structured",
+  "type": "single",
+  "scenario": "A gaming company stores player profiles and leaderboards as JSON documents. Players are in North America, Europe and Asia, and each player must be able to write data in their own region with latency under 10 milliseconds. The data store must offer 99.999% availability for both reads and writes.",
+  "question": "What should you recommend?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Azure Cosmos DB with multiple write regions"
+    },
+    {
+      "id": "b",
+      "text": "Azure Cosmos DB with a single write region and read regions"
+    },
+    {
+      "id": "c",
+      "text": "Azure SQL Database with active geo-replication"
+    },
+    {
+      "id": "d",
+      "text": "Azure Table Storage with read-access geo-redundant storage (RA-GRS)"
+    }
+  ],
+  "answer": [
+    "a"
+  ],
+  "explanation": "Azure Cosmos DB is a globally distributed database for JSON documents. With multiple write regions, every region accepts both reads and writes locally, with reads and writes served in less than 10 milliseconds at the 99th percentile, and multi-region databases offer 99.999% read and write availability.",
+  "distractorNotes": {
+    "b": "With a single write region, writes from other continents must travel to that region, so they do not get local single-digit-millisecond latency.",
+    "c": "Active geo-replication creates readable secondaries; writes still go to one primary region.",
+    "d": "RA-GRS replicates data asynchronously to one secondary region; writes still go to the primary region."
+  },
+  "services": [
+    "cosmos-db",
+    "azure-sql",
+    "storage-account"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/cosmos-db/distribute-data-globally",
+    "https://learn.microsoft.com/azure/storage/common/storage-redundancy"
+  ],
+  "difficulty": 2,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/azure/cosmos-db/distribute-data-globally",
+      "quote": "With its novel multi-region writes replication protocol, every region supports both writes and reads."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/cosmos-db/distribute-data-globally",
+      "quote": "Azure Cosmos DB offers 99.999% read and write availability for multi-region databases."
+    }
+  ]
+}

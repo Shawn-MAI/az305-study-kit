@@ -1,0 +1,56 @@
+{
+  "id": "identity-auth-001",
+  "domain": "identity",
+  "skill": "identity-auth-secrets",
+  "type": "single",
+  "scenario": "A web app in Azure App Service needs a database password that is stored in Azure Key Vault. Company policy forbids storing any credential in code, configuration files or app settings, and the team does not want to rotate any secret used to reach Key Vault.",
+  "question": "How should the app authenticate to Key Vault?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Use a managed identity for the web app and grant it access to the key vault"
+    },
+    {
+      "id": "b",
+      "text": "Create a service principal and store its client secret in app settings"
+    },
+    {
+      "id": "c",
+      "text": "Store a storage account key in the code and use it to reach Key Vault"
+    },
+    {
+      "id": "d",
+      "text": "Use a shared access signature (SAS) token for Key Vault"
+    }
+  ],
+  "answer": [
+    "a"
+  ],
+  "explanation": "A managed identity gives the app an identity in Microsoft Entra ID that Azure manages. The app gets tokens for Key Vault without any credential in code or configuration, and there is no secret for the team to rotate. You also create a role assignment that lets the identity read secrets in the vault.",
+  "distractorNotes": {
+    "b": "A client secret in app settings is a stored credential that the policy forbids, and it must be rotated.",
+    "c": "A storage account key is a credential stored in code, which the policy forbids, and it grants access to a storage account, not to Key Vault.",
+    "d": "A token kept in configuration is still a stored credential that the policy forbids and that someone must renew."
+  },
+  "services": [
+    "managed-identity",
+    "key-vault",
+    "app-service"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/overview",
+    "https://learn.microsoft.com/azure/app-service/overview-managed-identity"
+  ],
+  "difficulty": 1,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/azure/app-service/overview-managed-identity",
+      "quote": "The Azure platform manages the identity, so you don't need to provision or rotate any secrets."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/app-service/overview-managed-identity",
+      "quote": "With its managed identity, an app can get tokens for Azure resources that Microsoft Entra ID helps protect, such as Azure SQL Database, Azure Key Vault, and Azure Storage."
+    }
+  ]
+}

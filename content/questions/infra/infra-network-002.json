@@ -1,0 +1,61 @@
+{
+  "id": "infra-network-002",
+  "domain": "infra",
+  "skill": "infra-network-onprem",
+  "type": "multi",
+  "scenario": "Litware has an on-premises datacenter and an Azure hub virtual network. The primary connection must be private (not over the public internet), with consistent latency and 2 Gbps of bandwidth. If the primary connection fails, traffic must keep flowing over an encrypted backup path; lower bandwidth and higher latency are acceptable during such an outage. Litware wants the lowest-cost design that meets these requirements.",
+  "question": "Which two components should you recommend? Each correct answer presents part of the solution.",
+  "options": [
+    {
+      "id": "a",
+      "text": "An ExpressRoute circuit with private peering"
+    },
+    {
+      "id": "b",
+      "text": "A site-to-site VPN connection as a backup path"
+    },
+    {
+      "id": "c",
+      "text": "Point-to-site VPN connections"
+    },
+    {
+      "id": "d",
+      "text": "Virtual network peering"
+    },
+    {
+      "id": "e",
+      "text": "Azure Bastion"
+    }
+  ],
+  "answer": [
+    "a",
+    "b"
+  ],
+  "explanation": "ExpressRoute provides a private connection that does not go over the public internet, with more reliability and consistent latency than internet connections. A site-to-site VPN can be configured as an encrypted backup path for ExpressRoute private peering in an active-passive setup. Microsoft doesn't recommend a VPN backup for latency-sensitive or bandwidth-intensive workloads, which is why the scenario accepts reduced performance during an outage; a second ExpressRoute circuit would cost more.",
+  "distractorNotes": {
+    "c": "Point-to-site VPN connects individual client devices, not a whole datacenter network.",
+    "d": "Virtual network peering connects Azure virtual networks to each other; it does not connect an on-premises datacenter.",
+    "e": "Azure Bastion provides browser-based RDP and SSH access to VMs; it is not a network connection between sites."
+  },
+  "services": [
+    "expressroute",
+    "vpn-gateway",
+    "virtual-network"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/expressroute/expressroute-introduction",
+    "https://learn.microsoft.com/azure/expressroute/use-s2s-vpn-as-backup-for-expressroute-privatepeering"
+  ],
+  "difficulty": 2,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/azure/expressroute/expressroute-introduction",
+      "quote": "Because ExpressRoute connections don't go over the public internet, they offer more reliability, faster speeds, consistent latencies, and higher security than typical connections over the internet."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/expressroute/use-s2s-vpn-as-backup-for-expressroute-privatepeering",
+      "quote": "Unlike geo-redundant ExpressRoute circuits, you can only use ExpressRoute and VPN disaster recovery combination in an active-passive setup."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "data-relational-001",
+  "domain": "data",
+  "skill": "data-relational-scalability",
+  "type": "single",
+  "scenario": "An online retailer runs an OLTP database that is 40 TB today and expected to reach 80 TB within two years. It needs fast backups and restores regardless of size, the ability to scale compute quickly, and read scale-out for reporting. It must run in Azure SQL Database.",
+  "question": "Which service tier should you recommend?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Hyperscale"
+    },
+    {
+      "id": "b",
+      "text": "General Purpose"
+    },
+    {
+      "id": "c",
+      "text": "Business Critical"
+    },
+    {
+      "id": "d",
+      "text": "Basic"
+    }
+  ],
+  "answer": [
+    "a"
+  ],
+  "explanation": "The Hyperscale service tier supports databases up to 128 TB, uses snapshot-based backups so backup and restore time does not grow with size, scales compute quickly, and supports read replicas for read scale-out.",
+  "distractorNotes": {
+    "b": "General Purpose databases support up to 4 TB of storage, far below 80 TB.",
+    "c": "Business Critical offers high performance and a read replica, but it also supports only up to 4 TB of storage.",
+    "d": "Basic is for small, light workloads with a very small maximum size."
+  },
+  "services": [
+    "azure-sql"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/azure-sql/database/service-tier-hyperscale"
+  ],
+  "difficulty": 2,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/azure/azure-sql/database/service-tier-hyperscale",
+      "quote": "Fast database backups (based on file snapshots) regardless of size with no I/O impact on compute resources."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/azure-sql/database/service-tier-hyperscale",
+      "quote": "Read scale-out strategies are easy, with up to 30 named replicas with independent configurable compute, plus built-in high-availability replicas and configurable geo-replicas around the globe."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "infra-compute-003",
+  "domain": "infra",
+  "skill": "infra-compute-batch",
+  "type": "single",
+  "scenario": "An animation studio renders 50,000 independent frames every night. Each frame takes about 20 minutes on one VM. The studio wants a managed service that creates a pool of VMs, schedules the frames as tasks across the pool, and scales the pool down when the work is done.",
+  "question": "Which service should you recommend?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Azure Batch"
+    },
+    {
+      "id": "b",
+      "text": "Azure Functions"
+    },
+    {
+      "id": "c",
+      "text": "Azure Logic Apps"
+    },
+    {
+      "id": "d",
+      "text": "A single large Azure virtual machine"
+    }
+  ],
+  "answer": [
+    "a"
+  ],
+  "explanation": "Azure Batch runs large-scale parallel and high-performance computing jobs: it creates and manages a pool of compute nodes, installs the applications, and schedules jobs and tasks to run on those nodes, scaling the pool as needed.",
+  "distractorNotes": {
+    "b": "Azure Functions is designed for short, event-driven code, not for managing a pool of VMs to run long, compute-heavy rendering tasks.",
+    "c": "Logic Apps orchestrates workflows and integrations; it does not provide a pool of compute nodes to run rendering software.",
+    "d": "A single VM cannot run thousands of 20-minute tasks in parallel overnight and does not schedule or scale anything for you."
+  },
+  "services": [
+    "azure-batch",
+    "virtual-machines"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/batch/batch-technical-overview"
+  ],
+  "difficulty": 1,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/azure/batch/batch-technical-overview",
+      "quote": "Azure Batch creates and manages a pool of compute nodes (virtual machines), installs the applications you want to run, and schedules jobs to run on the nodes."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/batch/batch-technical-overview",
+      "quote": "Batch supports large-scale rendering workloads with rendering tools including Autodesk Maya, 3ds Max, Arnold, and V-Ray."
+    }
+  ]
+}

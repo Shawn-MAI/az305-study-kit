@@ -1,0 +1,56 @@
+{
+  "id": "bcdr-dr-001",
+  "domain": "bcdr",
+  "skill": "bcdr-recovery-objectives",
+  "type": "single",
+  "scenario": "A line-of-business application runs on Azure virtual machines in one region. If the region fails, the application must be running in a second region within one hour, losing no more than a few minutes of data. Failover must start the VMs in a defined order.",
+  "question": "Which service should you recommend?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Azure Site Recovery"
+    },
+    {
+      "id": "b",
+      "text": "Azure Backup with cross-region restore"
+    },
+    {
+      "id": "c",
+      "text": "Availability zones in the primary region"
+    },
+    {
+      "id": "d",
+      "text": "Geo-redundant storage for the VM disks"
+    }
+  ],
+  "answer": [
+    "a"
+  ],
+  "explanation": "Azure Site Recovery continuously replicates Azure VMs to a secondary region and creates crash-consistent recovery points every five minutes by default, so little data is lost. Recovery plans sequence the failover so machines start in a defined order.",
+  "distractorNotes": {
+    "b": "Azure Backup takes scheduled backups rather than continuously replicating VMs to another region, so more data is lost and restoring takes longer than a replicated failover.",
+    "c": "Availability zones protect against a datacenter failure inside one region, not against the loss of the whole region.",
+    "d": "Geo-redundant storage copies data asynchronously but does not orchestrate VM failover or start machines in another region."
+  },
+  "services": [
+    "site-recovery",
+    "azure-backup",
+    "virtual-machines"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/site-recovery/site-recovery-overview",
+    "https://learn.microsoft.com/azure/site-recovery/azure-to-azure-architecture"
+  ],
+  "difficulty": 1,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/azure/site-recovery/azure-to-azure-architecture",
+      "quote": "With disaster recovery setup, Azure VMs continuously replicate to a different target region."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/site-recovery/site-recovery-overview",
+      "quote": "Using recovery plans, you can customize and sequence the failover and recovery of multi-tier applications running on multiple VMs."
+    }
+  ]
+}

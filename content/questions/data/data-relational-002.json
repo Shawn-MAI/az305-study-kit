@@ -1,0 +1,53 @@
+{
+  "id": "data-relational-002",
+  "domain": "data",
+  "skill": "data-relational-tiers",
+  "type": "single",
+  "scenario": "A development team needs an Azure SQL Database for a new internal tool. The database is used for a few hours on some days, at unpredictable times, and sits idle the rest of the time. The team wants to minimize compute cost and accepts a short delay when the database resumes after being idle.",
+  "question": "Which compute tier should you recommend?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Serverless"
+    },
+    {
+      "id": "b",
+      "text": "Provisioned"
+    },
+    {
+      "id": "c",
+      "text": "Business Critical with a read replica"
+    },
+    {
+      "id": "d",
+      "text": "An elastic pool with one database"
+    }
+  ],
+  "answer": [
+    "a"
+  ],
+  "explanation": "The serverless compute tier scales compute automatically with the workload and bills per second for the compute used. It can pause automatically during inactive periods, when only storage is billed, and resumes when activity returns.",
+  "distractorNotes": {
+    "b": "Provisioned compute is billed per hour for a fixed amount of compute, even when the database is idle.",
+    "c": "Business Critical is a higher-cost tier for performance and resilience; it does not reduce cost for an intermittent workload.",
+    "d": "An elastic pool shares resources among many databases; with a single intermittent database it is billed for the pool's resources all the time."
+  },
+  "services": [
+    "azure-sql"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/azure-sql/database/serverless-tier-overview"
+  ],
+  "difficulty": 1,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/azure/azure-sql/database/serverless-tier-overview",
+      "quote": "The serverless compute tier also automatically pauses databases during inactive periods when only storage is billed and automatically resumes databases when activity returns."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/azure-sql/database/serverless-tier-overview",
+      "quote": "Serverless is price-performance optimized for single databases with intermittent, unpredictable usage patterns that can afford some delay in compute warm-up after idle usage periods."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "infra-app-001",
+  "domain": "infra",
+  "skill": "infra-app-messaging",
+  "type": "single",
+  "scenario": "Tailwind Traders processes orders through several services. All messages for the same order must be processed in the order they were sent, duplicate messages must be detected, and a step that reads one message and sends the next must succeed or fail as a single transaction.",
+  "question": "Which messaging service should you recommend?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Azure Service Bus queues with sessions (Standard or Premium tier)"
+    },
+    {
+      "id": "b",
+      "text": "Azure Storage queues"
+    },
+    {
+      "id": "c",
+      "text": "Azure Event Grid"
+    },
+    {
+      "id": "d",
+      "text": "Azure Event Hubs"
+    }
+  ],
+  "answer": [
+    "a"
+  ],
+  "explanation": "Service Bus supports ordered (first-in, first-out) processing of related messages through sessions, duplicate detection, and transactions that group several operations into one atomic unit. Sessions need the Standard or Premium tier; the Basic tier doesn't support them.",
+  "distractorNotes": {
+    "b": "Storage queues are simple and cheap but do not guarantee ordering and do not support sessions, duplicate detection or transactions.",
+    "c": "Event Grid is for reactive routing of discrete events; it gives no ordering guarantee and no transactions.",
+    "d": "Event Hubs is for big-data streaming and telemetry ingestion; it does not offer sessions, duplicate detection or message transactions."
+  },
+  "services": [
+    "service-bus",
+    "event-grid",
+    "event-hubs",
+    "storage-account"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/service-bus-messaging/service-bus-azure-and-service-bus-queues-compared-contrasted",
+    "https://learn.microsoft.com/azure/service-bus-messaging/message-sessions",
+    "https://learn.microsoft.com/azure/service-bus-messaging/compare-messaging-services"
+  ],
+  "difficulty": 2,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/azure/service-bus-messaging/message-sessions",
+      "quote": "Sessions provide concurrent demultiplexing of interleaved message streams while preserving and guaranteeing ordered delivery."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/service-bus-messaging/service-bus-azure-and-service-bus-queues-compared-contrasted",
+      "quote": "Your solution needs to support automatic duplicate detection."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/service-bus-messaging/compare-messaging-services",
+      "quote": "Order processing, financial transactions, workflows"
+    }
+  ]
+}

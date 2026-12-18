@@ -1,0 +1,59 @@
+{
+  "id": "data-unstructured-001",
+  "domain": "data",
+  "skill": "data-nonrelational-balance",
+  "type": "multi",
+  "scenario": "An insurance company stores scanned claim documents in Azure Blob Storage. Documents are read often during their first 30 days, rarely afterwards, and almost never after one year, but must be kept for seven years. After one year, retrieval within 15 hours is acceptable. The company wants the lowest storage cost with the least administrative effort.",
+  "question": "Which two features should you recommend? Each correct answer presents part of the solution.",
+  "options": [
+    {
+      "id": "a",
+      "text": "A lifecycle management policy that moves blobs between access tiers by age"
+    },
+    {
+      "id": "b",
+      "text": "The archive access tier for blobs older than one year"
+    },
+    {
+      "id": "c",
+      "text": "Premium block blob storage"
+    },
+    {
+      "id": "d",
+      "text": "Geo-zone-redundant storage (GZRS)"
+    },
+    {
+      "id": "e",
+      "text": "A scheduled script that copies old blobs to a second storage account"
+    }
+  ],
+  "answer": [
+    "a",
+    "b"
+  ],
+  "explanation": "Lifecycle management rules move blobs to cooler access tiers automatically, based on conditions such as creation or last-modified time. The archive tier has the lowest storage cost for rarely accessed data; reading an archived blob requires rehydration, which can take up to 15 hours.",
+  "distractorNotes": {
+    "c": "Premium block blob storage accounts don't support tiering, so the documents could never move to the cheaper cool or archive tiers.",
+    "d": "GZRS increases durability and availability across zones and regions; it does not lower the cost of rarely accessed data.",
+    "e": "A custom copy script adds administrative effort and does not by itself reduce the storage cost."
+  },
+  "services": [
+    "storage-account"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/storage/blobs/access-tiers-overview",
+    "https://learn.microsoft.com/azure/storage/blobs/lifecycle-management-overview"
+  ],
+  "difficulty": 1,
+  "verified": false,
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/azure/storage/blobs/access-tiers-overview",
+      "quote": "The archive tier is an offline tier for storing data that is rarely accessed. The archive access tier has the lowest storage cost."
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/storage/blobs/access-tiers-overview",
+      "quote": "Data in the archive tier can take up to 15 hours to rehydrate, depending on the priority you specify for the rehydration operation."
+    }
+  ]
+}
