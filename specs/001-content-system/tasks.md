@@ -223,9 +223,9 @@ otherwise it can be developed against the `valid` fixture.
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T047 Run the full gate defined in `package.json` locally: `npm run typecheck && npm run lint && npm run validate:content && npm test && npm run build && npm run bench:content`; fix anything that fails
-- [ ] T048 [P] Walk through every section of `specs/001-content-system/quickstart.md` and correct any command or expected output that changed during implementation
-- [ ] T049 [P] Remove the temporary Sync Impact Report comment from `.specify/memory/constitution.md` (the constitution says to delete it before committing) and delete the stale "Open: User Story 4" note in `specs/001-content-system/checklists/requirements.md`
+- [X] T047 Run the full gate defined in `package.json` locally: `npm run typecheck && npm run lint && npm run validate:content && npm test && npm run build && npm run bench:content`; fix anything that fails
+- [X] T048 [P] Walk through every section of `specs/001-content-system/quickstart.md` and correct any command or expected output that changed during implementation
+- [X] T049 [P] Remove the temporary Sync Impact Report comment from `.specify/memory/constitution.md` (the constitution says to delete it before committing) and delete the stale "Open: User Story 4" note in `specs/001-content-system/checklists/requirements.md`
 - [ ] T050 Tick the completed tasks in `specs/001-content-system/tasks.md` and confirm every FR and SC in spec.md is covered (FR-001–FR-032, SC-001–SC-006)
 
 ---

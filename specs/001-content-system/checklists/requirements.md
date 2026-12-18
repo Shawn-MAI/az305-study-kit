@@ -31,8 +31,7 @@
 
 ## Notes
 
-- Open: User Story 4 (demo surface) is waiting on a clarification, because Constitution
-  Principle I expects every feature to be demoable in the app.
+- Resolved: User Story 4 (demo surface) was clarified on 2026-12-18 as a read-only question list.
 - The user's request named TypeScript/Zod. The spec leaves the technology out on purpose: the
   constitution already fixes the stack, and `/speckit-plan` will apply it.
 - The spec mentions files, a content folder, `main` and GitHub in assumptions and requirements.

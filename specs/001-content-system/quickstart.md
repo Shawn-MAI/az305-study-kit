@@ -16,7 +16,7 @@ npm run validate:content
 ```
 
 Expected: exit code `0`, and the summary shows 20 questions: infra 8, identity 5, data 4, bcdr 3;
-at least 3 `multi`; `unverified` at most 2.
+single 15, multi 5. `unverified` is 20 until the seed review (§8) is done, then at most 2.
 
 ## 2. See errors reported (US1, SC-002)
 
@@ -48,7 +48,7 @@ Expected: all tests pass, including one test per issue code and the CLI exit-cod
 npm run bench:content   # generates 200 valid questions in a temp folder and times the validator
 ```
 
-Expected: under 5 seconds (typically well under 1 second).
+Expected: under 5 seconds (about 20 ms on a recent laptop).
 
 ## 5. Browse the questions (US4: FR-027–FR-032, SC-006)
 
@@ -83,7 +83,7 @@ Undo the change afterwards.
 
 ## 7. CI gate (US3: FR-022, SC-004)
 
-Push the branch and open a pull request. The **CI** workflow runs typecheck, lint, content
+Push the branch and open a pull request in the GitHub web page (the `gh` CLI isn't needed). The **CI** workflow runs typecheck, lint, content
 validation, tests and build. To check that it blocks merges, push a commit with a broken question:
 the check fails with the validator's message in its log. Then revert it.
 
