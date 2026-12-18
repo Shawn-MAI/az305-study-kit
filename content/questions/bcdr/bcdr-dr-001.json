@@ -24,7 +24,7 @@
     }
   ],
   "answer": [
-    "a"
+    "e"
   ],
   "explanation": "Azure Site Recovery continuously replicates Azure VMs to a secondary region and creates crash-consistent recovery points every five minutes by default, so little data is lost. Recovery plans sequence the failover so machines start in a defined order.",
   "distractorNotes": {
