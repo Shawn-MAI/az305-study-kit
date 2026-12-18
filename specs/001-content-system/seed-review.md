@@ -250,4 +250,19 @@ Each of the 20 seed questions was checked against the Microsoft Learn pages in i
 
 ## Demo check (T046)
 
-_Filled in after the question page is built._
+Checked 2026-12-18 without a browser (browser tools were not available in this session):
+
+| Check | Result |
+|---|---|
+| Page renders all 20 questions grouped by domain (server-side render of `App`) | ✅ 20 question cards |
+| Answer hidden until "Show answer" (1 tap per question, SC-006) | ✅ by design: answer, notes and links render only after the toggle |
+| Production preview serves the app and service worker | ✅ `index.html` and `sw.js` return 200 |
+| Service worker precaches the whole app (FR-030) | ✅ `index.html`, JS bundle (with all content) and CSS are precached |
+| Broken question makes `npm run build` fail with the validator's message (FR-031) | ✅ removed `explanation` from `bcdr-dr-001`: build exit 1, `SCHEMA explanation is required`; restored afterwards |
+| No fixed widths; long text and URLs wrap | ✅ by code review (`break-words`, `break-all`, no fixed pixel widths) |
+
+**Still to check by hand** (needs a browser):
+
+1. `npm run dev`, then DevTools → responsive mode at **400 × 800**: no horizontal scroll on the question list; every answer can be revealed.
+2. `npm run build && npm run preview`, open the URL once, then DevTools → Network → **Offline** and reload: the list still loads and answers reveal.
+3. Temporarily break a question (e.g. delete its `explanation`), and with `npm run dev` running confirm the **error screen** lists the file, field and message and has no horizontal scroll at 400px. Undo the change.

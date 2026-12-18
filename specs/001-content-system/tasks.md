@@ -195,21 +195,21 @@ error screen when content is broken
 **Depends on**: US1 (`validateBank`, `formatReport`). Shows the seed questions if US2 is done;
 otherwise it can be developed against the `valid` fixture.
 
-- [ ] T041 [US4] Create `src/content/bank.ts`:
+- [X] T041 [US4] Create `src/content/bank.ts`:
   - load the question files with `import.meta.glob('/content/questions/**/*.json', { query: '?raw', import: 'default', eager: true })` and both catalogs as `?raw` imports
   - run `validateCatalogs` and `validateBank` (research.md R4)
   - export `loadBank()`, which returns either `{ ok: true, questions, byDomain, catalogs }` or `{ ok: false, report }`
-- [ ] T042 [P] [US4] Create `src/components/QuestionCard.tsx`:
+- [X] T042 [P] [US4] Create `src/components/QuestionCard.tsx`:
   - shows scenario, question text and options, with a skill title and difficulty label
   - the "Show answer" toggle marks the correct options and shows the explanation, the note per wrong option and Learn links (`target="_blank" rel="noopener noreferrer"`)
   - an "Unverified" badge when `verified` is false
   - wraps long text with no fixed widths, for 400px
-- [ ] T043 [P] [US4] Create `src/components/ContentErrorScreen.tsx` that renders `formatReport(report)` as a readable list of file, field and message (FR-031)
-- [ ] T044 [US4] Create `src/pages/QuestionListPage.tsx`:
+- [X] T043 [P] [US4] Create `src/components/ContentErrorScreen.tsx` that renders `formatReport(report)` as a readable list of file, field and message (FR-031)
+- [X] T044 [US4] Create `src/pages/QuestionListPage.tsx`:
   - sections per domain, in the order infra, identity, data, bcdr, each with its exam title and weight from the catalog and a question count
   - a `QuestionCard` for each question, sorted by id
   - no state beyond show/hide and nothing written to storage (FR-032)
-- [ ] T045 [US4] Update `src/App.tsx` to call `loadBank()` and render `QuestionListPage` or `ContentErrorScreen`. Update `src/main.tsx` to register the service worker with `registerSW({ immediate: true })` from `virtual:pwa-register`, and add `vite-plugin-pwa/client` to the `tsconfig.json` types
+- [X] T045 [US4] Update `src/App.tsx` to call `loadBank()` and render `QuestionListPage` or `ContentErrorScreen`. Update `src/main.tsx` to register the service worker with `registerSW({ immediate: true })` from `virtual:pwa-register`, and add `vite-plugin-pwa/client` to the `tsconfig.json` types
 - [ ] T046 [US4] Manual demo per quickstart.md §5 and §6:
   - 400 × 800 responsive view with no horizontal scroll, on both the question list and the error screen (Constitution III)
   - any question's answer and explanations are reached in under 3 taps or clicks (SC-006)
