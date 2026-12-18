@@ -78,18 +78,18 @@ lists one issue per broken fixture; the `valid` fixture exits 0 with a summary (
 
 ### Tests for User Story 1 ⚠️ write first, confirm they fail
 
-- [ ] T019 [P] [US1] Create fixture banks:
+- [X] T019 [P] [US1] Create fixture banks:
   - `tests/fixtures/content/valid/` with small `catalog/skills.json` and `catalog/services.json`, and 4 questions under `questions/<domain>/`: one `single`, one `multi`, one verified with evidence, and one unverified without evidence
   - `tests/fixtures/content/empty/` with the same catalogs and an empty `questions/` folder
-- [ ] T020 [P] [US1] Create `tests/fixtures/content/broken/` with the `valid` catalogs and one question file per issue code and edge case in spec.md: malformed JSON, unknown field, file name ≠ id, wrong subfolder, id prefix ≠ domain, reserved type `case-study`, single with 2 answers, multi with 1 answer, multi with every option correct, answer id not an option, missing distractor note, note on a correct option, unknown skill, skill from another domain, unknown service, `http://` ref, non-Learn ref, verified without evidence, verified without `verifiedAt`, `verifiedAt` while unverified, evidence URL not in refs, and two pairs of duplicates (same id in two files; same scenario and question differing only in case and punctuation)
-- [ ] T021 [US1] Write `tests/content/validate.test.ts` covering:
+- [X] T020 [P] [US1] Create `tests/fixtures/content/broken/` with the `valid` catalogs and one question file per issue code and edge case in spec.md: malformed JSON, unknown field, file name ≠ id, wrong subfolder, id prefix ≠ domain, reserved type `case-study`, single with 2 answers, multi with 1 answer, multi with every option correct, answer id not an option, missing distractor note, note on a correct option, unknown skill, skill from another domain, unknown service, `http://` ref, non-Learn ref, verified without evidence, verified without `verifiedAt`, `verifiedAt` while unverified, evidence URL not in refs, and two pairs of duplicates (same id in two files; same scenario and question differing only in case and punctuation)
+- [X] T021 [US1] Write `tests/content/validate.test.ts` covering:
   - every issue code in `data-model.md` (ValidationIssue.code) with the expected file and field
   - all problems reported in one run
   - `EMPTY_BANK` for the `empty` fixture
   - a correct `Summary` (total, byDomain, byType, unverified) for the `valid` fixture
   - a `verifiedAt` one day after today's UTC date is accepted; two days after is rejected
   - assertions check that the expected code is present for each file, not an exact issue count, because some broken files (e.g. the duplicate-id pair) also trigger other codes
-- [ ] T022 [P] [US1] Write `tests/content/cli.test.ts` calling the exported `main(argv)` against `contracts/cli.md`:
+- [X] T022 [P] [US1] Write `tests/content/cli.test.ts` calling the exported `main(argv)` against `contracts/cli.md`:
   - exit 0 on `valid`, 1 on `broken` and `empty`
   - exit 2 for a missing `--dir` and for an unknown option
   - `--help` exits 0
@@ -98,7 +98,7 @@ lists one issue per broken fixture; the `valid` fixture exits 0 with a summary (
 
 ### Implementation for User Story 1
 
-- [ ] T023 [US1] Implement `validateBank(files, catalogs)` in `src/content/validate.ts`:
+- [X] T023 [US1] Implement `validateBank(files, catalogs)` in `src/content/validate.ts`:
   - **parse pass:** `PARSE_ERROR` for invalid JSON
   - **schema pass:** map Zod issues to `SCHEMA` with dotted field paths, and the reserved types to `UNSUPPORTED_TYPE`
   - **cross-field pass on parsed questions:**
@@ -111,16 +111,16 @@ lists one issue per broken fixture; the `valid` fixture exits 0 with a summary (
   - **bank pass:** `DUPLICATE_ID` and `DUPLICATE_CONTENT` (each reported once, all files in `related`), and `EMPTY_BANK`
   - **summary:** per `data-model.md`
   - no fs, no console, no throws
-- [ ] T024 [P] [US1] Implement `formatReport(report)` in `src/content/report.ts`, producing the text layout in `contracts/cli.md` "Text output" (issues grouped by file in path order, count line, success summary); issues with no file (`EMPTY_BANK`, `CATALOG`) are printed first under a "General" heading
-- [ ] T025 [US1] Implement `scripts/validate-content.ts` per `contracts/cli.md`:
+- [X] T024 [P] [US1] Implement `formatReport(report)` in `src/content/report.ts`, producing the text layout in `contracts/cli.md` "Text output" (issues grouped by file in path order, count line, success summary); issues with no file (`EMPTY_BANK`, `CATALOG`) are printed first under a "General" heading
+- [X] T025 [US1] Implement `scripts/validate-content.ts` per `contracts/cli.md`:
   - parse `--dir`, `--json` and `--help`
   - find every `*.json` under `<dir>/questions/` recursively and read the two catalog files
   - pass repo-relative paths with forward slashes to `validateCatalogs` and `validateBank`
   - print to stderr/stdout and set exit codes 0/1/2
   - export `main(argv)` and run it only when the file is executed directly
-- [ ] T026 [US1] Run `npx vitest run tests/content` until T021 and T022 pass, then run quickstart.md §2 by hand
-- [ ] T027 [P] [US1] Implement `scripts/bench-content.ts`: generate 200 valid questions (from the real catalogs) in a temp folder, run `main(['--dir', tmp])`, print elapsed time and fail if ≥ 5 s (SC-001)
-- [ ] T028 [P] [US1] Write `content/README.md`: folder layout, how to add a question by copying one (SC-005), the field rules (link to `specs/001-content-system/data-model.md`), the verification process (draft → checked → verified, from `data-model.md` "State transitions") and the rule that editing a verified question's answer, options or notes resets it to unverified
+- [X] T026 [US1] Run `npx vitest run tests/content` until T021 and T022 pass, then run quickstart.md §2 by hand
+- [X] T027 [P] [US1] Implement `scripts/bench-content.ts`: generate 200 valid questions (from the real catalogs) in a temp folder, run `main(['--dir', tmp])`, print elapsed time and fail if ≥ 5 s (SC-001)
+- [X] T028 [P] [US1] Write `content/README.md`: folder layout, how to add a question by copying one (SC-005), the field rules (link to `specs/001-content-system/data-model.md`), the verification process (draft → checked → verified, from `data-model.md` "State transitions") and the rule that editing a verified question's answer, options or notes resets it to unverified
 
 **Checkpoint**: the validator works on fixtures; US1 is demoable from the terminal
 

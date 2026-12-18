@@ -1,0 +1,34 @@
+{
+  "services": [
+    {
+      "id": "container-apps",
+      "name": "Azure Container Apps",
+      "category": "compute"
+    },
+    {
+      "id": "aks",
+      "name": "Azure Kubernetes Service (AKS)",
+      "category": "compute"
+    },
+    {
+      "id": "key-vault",
+      "name": "Azure Key Vault",
+      "category": "identity"
+    },
+    {
+      "id": "managed-identity",
+      "name": "Managed identities for Azure resources",
+      "category": "identity"
+    },
+    {
+      "id": "azure-sql",
+      "name": "Azure SQL Database",
+      "category": "data"
+    },
+    {
+      "id": "site-recovery",
+      "name": "Azure Site Recovery",
+      "category": "management"
+    }
+  ]
+}

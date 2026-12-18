@@ -1,0 +1,39 @@
+{
+  "id": "identity-auth-001",
+  "domain": "identity",
+  "skill": "identity-auth-secrets",
+  "type": "multi",
+  "scenario": "Fixture identity-auth-001: An app must read secrets without storing credentials in code.",
+  "question": "Which two items should you recommend?",
+  "options": [
+    {
+      "id": "a",
+      "text": "A managed identity"
+    },
+    {
+      "id": "b",
+      "text": "Azure Key Vault"
+    },
+    {
+      "id": "c",
+      "text": "A connection string in app settings"
+    }
+  ],
+  "answer": [
+    "a",
+    "b"
+  ],
+  "explanation": "A managed identity authenticates the app to Key Vault without stored secrets.",
+  "distractorNotes": {
+    "c": "A connection string in settings is a stored credential."
+  },
+  "services": [
+    "managed-identity",
+    "key-vault"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/overview"
+  ],
+  "difficulty": 1,
+  "verified": false
+}

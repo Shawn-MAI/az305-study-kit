@@ -1,0 +1,90 @@
+{
+  "source": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-305",
+  "outlineDate": "2026-04-17",
+  "domains": [
+    {
+      "id": "identity",
+      "title": "Design identity, governance, and monitoring solutions",
+      "weight": {
+        "min": 25,
+        "max": 30
+      },
+      "groups": [
+        {
+          "id": "identity-auth",
+          "title": "Design authentication and authorization solutions",
+          "skills": [
+            {
+              "id": "identity-auth-secrets",
+              "title": "Recommend a solution to manage secrets, certificates, and keys"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Design data storage solutions",
+      "weight": {
+        "min": 20,
+        "max": 25
+      },
+      "groups": [
+        {
+          "id": "data-relational",
+          "title": "Design data storage solutions for relational data",
+          "skills": [
+            {
+              "id": "data-relational-tiers",
+              "title": "Recommend a database service tier and compute tier"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bcdr",
+      "title": "Design business continuity solutions",
+      "weight": {
+        "min": 15,
+        "max": 20
+      },
+      "groups": [
+        {
+          "id": "bcdr-recovery",
+          "title": "Design solutions for backup and disaster recovery",
+          "skills": [
+            {
+              "id": "bcdr-recovery-objectives",
+              "title": "Recommend a recovery solution for Azure and hybrid workloads that meets recovery objectives"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infra",
+      "title": "Design infrastructure solutions",
+      "weight": {
+        "min": 30,
+        "max": 35
+      },
+      "groups": [
+        {
+          "id": "infra-compute",
+          "title": "Design compute solutions",
+          "skills": [
+            {
+              "id": "infra-compute-containers",
+              "title": "Recommend a container-based solution"
+            },
+            {
+              "id": "infra-compute-serverless",
+              "title": "Recommend a serverless-based solution"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

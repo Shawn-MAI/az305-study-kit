@@ -1,0 +1,38 @@
+{
+  "id": "bcdr-recovery-001",
+  "domain": "bcdr",
+  "skill": "bcdr-recovery-objectives",
+  "type": "single",
+  "scenario": "Fixture bcdr-recovery-001: VMs must fail over to another region with an RPO of minutes.",
+  "question": "Which service should you recommend?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Azure Site Recovery"
+    },
+    {
+      "id": "b",
+      "text": "Azure Backup"
+    },
+    {
+      "id": "c",
+      "text": "Manual redeployment"
+    }
+  ],
+  "answer": [
+    "a"
+  ],
+  "explanation": "Site Recovery replicates VMs continuously to a secondary region.",
+  "distractorNotes": {
+    "b": "Backup restores from recovery points, so RPO is hours.",
+    "c": "Manual redeployment cannot meet an RPO of minutes."
+  },
+  "services": [
+    "site-recovery"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/site-recovery/site-recovery-overview"
+  ],
+  "difficulty": 1,
+  "verified": false
+}

@@ -1,0 +1,43 @@
+{
+  "id": "infra-broken-005",
+  "domain": "data",
+  "skill": "data-relational-tiers",
+  "type": "single",
+  "scenario": "Fixture infra-broken-005: Contoso runs small HTTP microservices and wants to pay nothing while idle.",
+  "question": "Which compute service should you recommend?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Azure Container Apps"
+    },
+    {
+      "id": "b",
+      "text": "Azure Kubernetes Service (AKS)"
+    },
+    {
+      "id": "c",
+      "text": "Azure Virtual Machines"
+    },
+    {
+      "id": "d",
+      "text": "Azure Container Instances"
+    }
+  ],
+  "answer": [
+    "a"
+  ],
+  "explanation": "Container Apps runs containers without cluster management and can scale to zero.",
+  "distractorNotes": {
+    "b": "AKS needs a cluster that the team must operate.",
+    "c": "Virtual machines keep running and cost money when idle.",
+    "d": "Container Instances has no built-in scale rules for HTTP traffic."
+  },
+  "services": [
+    "azure-sql"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/container-apps/overview"
+  ],
+  "difficulty": 2,
+  "verified": false
+}

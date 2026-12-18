@@ -1,0 +1,38 @@
+{
+  "id": "data-relational-001",
+  "domain": "data",
+  "skill": "data-relational-tiers",
+  "type": "single",
+  "scenario": "Fixture data-relational-001: A database is used a few hours a day at unpredictable times.",
+  "question": "Which compute tier should you recommend?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Serverless"
+    },
+    {
+      "id": "b",
+      "text": "Provisioned"
+    },
+    {
+      "id": "c",
+      "text": "Hyperscale named replicas"
+    }
+  ],
+  "answer": [
+    "a"
+  ],
+  "explanation": "Serverless scales compute with demand and can pause when idle.",
+  "distractorNotes": {
+    "b": "Provisioned compute is billed even when idle.",
+    "c": "Named replicas add read scale, not cost savings."
+  },
+  "services": [
+    "azure-sql"
+  ],
+  "refs": [
+    "https://learn.microsoft.com/azure/azure-sql/database/serverless-tier-overview"
+  ],
+  "difficulty": 1,
+  "verified": false
+}
